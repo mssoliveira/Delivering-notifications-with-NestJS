@@ -5,6 +5,7 @@ import { Module } from '@nestjs/common';
 import { ConfigModule, ConfigService } from '@nestjs/config';
 import { AppController } from './app.controller';
 import { AppService } from './app.service';
+import { EventsModule } from './core/events/events.module';
 
 const RedisOptions: CacheModuleAsyncOptions = {
   isGlobal: true,
@@ -32,6 +33,7 @@ const RedisOptions: CacheModuleAsyncOptions = {
     ConfigModule.forRoot({ isGlobal: true }),
     CacheModule.registerAsync(RedisOptions),
     DatabaseModule,
+    EventsModule,
   ],
   controllers: [AppController],
   providers: [AppService],

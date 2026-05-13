@@ -48,6 +48,13 @@ services:
       timeout: 5s
       retries: 5
 
+  mailhog:
+    image: mailhog/mailhog
+    container_name: notification-mailhog
+    ports:
+      - "1025:1025"
+      - "8025:8025"
+
 volumes:
   rabbitmq_data:
   postgres_data:
