@@ -63,10 +63,10 @@ export class WorkerEmailProcessor {
         StatusNotification.sent,
       );
 
-      this.logger.log(`Push sent: ${data.notificationId}`);
+      this.logger.log(`[EMAIL] sent: ${data.notificationId}`);
       channel.ack(message);
     } catch (err) {
-      this.logger.error(`Push failed: ${data.notificationId}`, err);
+      this.logger.error(`[EMAIL] failed: ${data.notificationId}`, err);
       channel.nack(message, false, false);
     }
   }

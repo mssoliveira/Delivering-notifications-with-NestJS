@@ -1,10 +1,13 @@
+import { DatabaseModule } from '@app/shared';
+import { NotificationsRepository } from '@app/shared/database/repository/notifications.service';
+import { TemplatesRepository } from '@app/shared/database/repository/templates.service';
 import { Module } from '@nestjs/common';
-import { WorkerSmsController } from './worker-sms.controller';
-import { WorkerSmsService } from './worker-sms.service';
+import { ConfigModule } from '@nestjs/config';
+import { WorkerSmsProcessor } from './worker-sms.processor';
 
 @Module({
-  imports: [],
-  controllers: [WorkerSmsController],
-  providers: [WorkerSmsService],
+  imports: [ConfigModule.forRoot({ isGlobal: true }), DatabaseModule],
+  controllers: [WorkerSmsProcessor],
+  providers: [TemplatesRepository, NotificationsRepository],
 })
 export class WorkerSmsModule {}
