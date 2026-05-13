@@ -1,0 +1,43 @@
+generator client {
+    provider = "prisma-client-js"
+}
+
+datasource db {
+    provider = "postgresql"
+}
+
+model Notification {
+    id         String             @id @default(uuid())
+    event_type String
+    channel    ChannelTypes
+    status     StatusNotification @default(pending)
+    payload    Json
+    retries    BigInt             @default(0)
+    created_at DateTime           @default(now())
+    sent_at    DateTime           @default(now())
+
+    @@map("notifications")
+}
+
+model Template {
+    id         String       @id @default(uuid())
+    event_type String
+    channel    ChannelTypes
+    subject    String?
+    body       String
+
+    @@map("templates")
+}
+
+// ENUMS
+enum StatusNotification {
+    pending
+    sent
+    failed
+}
+
+enum ChannelTypes {
+    EMAIL
+    PUSH
+    SMS
+}
