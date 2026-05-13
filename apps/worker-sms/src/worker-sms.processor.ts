@@ -17,7 +17,7 @@ export class WorkerSmsProcessor {
     private readonly templatesRepository: TemplatesRepository,
   ) {}
 
-  @EventPattern(QUEUE[ChannelTypes.PUSH])
+  @EventPattern(QUEUE[ChannelTypes.SMS])
   async handle(
     @Payload() data: NotificationEventDto & { notificationId: string },
     @Ctx() ctx: RmqContext,
