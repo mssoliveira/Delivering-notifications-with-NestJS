@@ -64,15 +64,6 @@ export class EventsService {
         const queueName = QUEUE[normalizedChannel as keyof typeof QUEUE];
         const client = this.clientMap[normalizedChannel];
 
-        console.log(
-          '[emit] channel:',
-          normalizedChannel,
-          '| queue:',
-          queueName,
-          '| client:',
-          !!client,
-        );
-
         client
           .emit(queueName, {
             ...dto,
@@ -81,7 +72,6 @@ export class EventsService {
             )?.id,
           })
           .subscribe({
-            next: () => console.log('sent'),
             error: (err) => console.error('[emit error]', err),
           });
       }
